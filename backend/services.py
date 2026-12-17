@@ -256,6 +256,7 @@ class RecommendationEngine:
     def get_recipe_image(recipe_name: str) -> str:
         name = str(recipe_name).lower()
         mapping = [
+            ('sate', '/images/recipes/sate.jpg'),
             ('ayam bakar', '/images/recipes/ayam-bakar.jpg'),
             ('ayam', '/images/recipes/ayam-goreng.jpg'),
             ('chicken', '/images/recipes/ayam-goreng.jpg'),

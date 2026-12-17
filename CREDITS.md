@@ -4,6 +4,7 @@ All recipe category photos stored in `frontend/public/images/recipes/` are sourc
 
 | File | Source URL |
 | :--- | :--- |
+| `sate.jpg` | https://unsplash.com/photos/1555939594-58d7cb561ad1 |
 | `ayam-bakar.jpg` | https://unsplash.com/photos/1598515214211-89d3c73ae83b |
 | `ayam-goreng.jpg` | https://unsplash.com/photos/1626645738196-c2a7c87a8f58 |
 | `telur-dadar.jpg` | https://unsplash.com/photos/1510693206972-df098062cb71 |
