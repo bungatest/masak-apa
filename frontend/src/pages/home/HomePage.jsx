@@ -98,75 +98,37 @@ export default function HomePage() {
   useEffect(() => {
     const fetchRecommendations = async () => {
       setIsSearching(true)
-      
       const query = search.trim().toLowerCase()
-      // Gabungkan query pencarian dengan bahan kulkas yang dicentang
-      const allIngredients = [...appliedIngredients]
-      if (query) allIngredients.push(...query.split(' '))
-        
-      if (allIngredients.length === 0) {
-        setRankedRecipes([{
-          id: 997,
-          name: 'allIngredients is empty',
-          img: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=600&q=80',
-          tags: ['Error'],
-          rating: '0',
-          matchPercent: 0,
-          matchCount: 0,
-          ingredients: []
-        }])
-        setIsSearching(false)
-        return
-      }
 
       import('@/services/api').then(async ({ getRecommendations }) => {
         try {
-          const results = await getRecommendations(1, allIngredients, 20, query, appliedIngredients)
-          
-          // Map backend results directly without mock data
-          const mappedRecipes = results.map(r => {
+          const results = await getRecommendations(1, selectedIngredients, 20, query, selectedIngredients)
+          const mappedRecipes = (results || []).map((r) => {
+            const pct = r.ingredient_match_percent === null || r.ingredient_match_percent === undefined
+              ? null
+              : Math.round(Number(r.ingredient_match_percent))
+            const tags = pct === null ? [] : pct >= 50 ? ['Rekomendasi'] : ['Sebagian cocok']
             return {
               id: r.recipe_id,
               name: r.recipe_name,
-              img: r.image_url || 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=600&q=80',
-              tags: ['Rekomendasi'],
-              rating: r.rating || '4.5',
-              matchPercent: Number.isFinite(Number(r.ingredient_match_percent ?? r.match_percent)) ? Math.round(Number(r.ingredient_match_percent ?? r.match_percent)) : 0,
+              img: r.image_url || '/vite.svg',
+              tags,
+              matchPercent: pct,
               matchCount: r.matched_ingredients ? r.matched_ingredients.length : 0,
               totalIngredients: r.total_ingredients || 0,
               matchedIngredients: r.matched_ingredients || [],
               missingIngredients: r.missing_ingredients || [],
-              ingredients: []
+              ingredients: r.matched_ingredients || [],
             }
-          })
-          
-          // Bypass local filters for debugging to ensure we render something
-          if (!results || results.length === 0) {
-            setRankedRecipes([{
-              id: 999,
-              name: 'Tidak ada resep ditemukan.',
-              img: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=600&q=80',
-              tags: ['Info'],
-              rating: '0',
-              matchPercent: 0,
-              matchCount: 0,
-              ingredients: []
-            }]);
-          } else {
-            setRankedRecipes(mappedRecipes)
+          }).filter((r) => !query || r.name.toLowerCase().includes(query))
+
+          setRankedRecipes(mappedRecipes)
+          if (selectedIngredients.length > 0 && mappedRecipes.length === 0) {
+            setToast(`Tidak ada resep yang memakai ${selectedIngredients.map(capitalizeWords).join(', ')}. Coba bahan lain.`)
           }
         } catch (error) {
           console.error("Failed to fetch recipes", error)
-          setRankedRecipes([{
-            id: 998,
-            name: 'Terjadi kesalahan saat memuat resep.',
-            img: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=600&q=80',
-            tags: ['Error'],
-            rating: '0',
-            matchPercent: 0,
-            matchCount: 0,
-            ingredients: []
-          }]);
+          setRankedRecipes([])
         } finally {
           setIsSearching(false)
         }
@@ -176,10 +138,10 @@ export default function HomePage() {
     // Debounce API calls
     const timeoutId = setTimeout(() => {
       fetchRecommendations()
-    }, 500)
+    }, 300)
 
     return () => clearTimeout(timeoutId)
-  }, [search, appliedIngredients, userDiet])
+  }, [search, selectedIngredients, userDiet])
 
   const toggleIngredient = (ingredient) => {
     setSelectedIngredients((prev) =>
@@ -361,17 +323,20 @@ export default function HomePage() {
                   )
                 })()}
                 {fridgeIngredients.length ? (
-                  <>
+                  (selectedIngredients.length > 0 || search.trim()) ? (
                     <div className="flex justify-end">
                       <button
-                        onClick={applyIngredientSearch}
-                        className="flex items-center gap-2 rounded-full bg-primary px-6 py-2.5 text-sm font-bold text-white shadow-[0_4px_12px_rgba(28,20,9,0.15)] transition-all duration-200 hover:bg-primary/90 active:scale-95"
+                        onClick={() => {
+                          setSelectedIngredients([])
+                          setSearch('')
+                        }}
+                        className="inline-flex items-center gap-1.5 rounded-md border border-outline-variant/50 px-3 py-1.5 text-xs font-semibold text-on-surface-variant transition-colors hover:border-primary hover:text-primary"
                       >
-                        <span className="material-symbols-outlined text-[18px]">search</span>
-                        Cari Resep
+                        <span className="material-symbols-outlined text-[15px]">restart_alt</span>
+                        Reset filter
                       </button>
                     </div>
-                  </>
+                  ) : null
                 ) : (
                   <div className="mt-4 rounded-xl border border-outline-variant/30 bg-surface-container-lowest p-4 text-center">
                     <span className="material-symbols-outlined mb-2 text-3xl text-outline">kitchen</span>
@@ -440,10 +405,12 @@ function RecipeCard({ recipe, isSaved, onSave, userAllergies = [] }) {
             alt={recipe.name}
             className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
           />
-          <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-md bg-surface-bright/95 px-2.5 py-1 text-xs font-bold text-primary shadow-sm backdrop-blur-sm">
-            <span className="h-2 w-2 rounded-full bg-primary" />
-            {recipe.matchPercent}% cocok
-          </span>
+          {recipe.matchPercent !== null && recipe.matchPercent !== undefined && (
+            <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-md bg-surface-bright/95 px-2.5 py-1 text-xs font-bold text-primary shadow-sm backdrop-blur-sm">
+              <span className="h-2 w-2 rounded-full bg-primary" />
+              {recipe.matchPercent}% cocok
+            </span>
+          )}
         </div>
       </a>
 

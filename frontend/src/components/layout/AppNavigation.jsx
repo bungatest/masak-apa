@@ -3,7 +3,7 @@ import { useState } from 'react'
 const navItems = [
   { label: 'Beranda', href: '/', icon: 'home' },
   { label: 'Kulkas Saya', href: '/kulkas', icon: 'kitchen' },
-  { label: 'Resep Saya', href: '/recipe', icon: 'menu_book' },
+  { label: 'Tersimpan', href: '/recipe', icon: 'menu_book' },
 ]
 
 const initialNotifications = [
