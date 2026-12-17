@@ -137,7 +137,10 @@ def update_preferences(request: schemas.UserPreferencesRequest, db: Session = De
 
 @app.get("/")
 def read_root():
-    from fastapi.responses import RedirectResponse
+    from fastapi.responses import FileResponse, RedirectResponse
+    index_path = os.path.join(os.path.dirname(__file__), "static", "index.html")
+    if os.path.isfile(index_path):
+        return FileResponse(index_path)
     return RedirectResponse(url="/docs")
 
 @app.get("/api/recipes")
