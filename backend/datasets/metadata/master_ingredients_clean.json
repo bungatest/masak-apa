@@ -1,0 +1,407 @@
+{
+    "bobot": {
+        "protein": 0.35,
+        "seafood": 0.35,
+        "susu_telur": 0.25,
+        "karbohidrat": 0.25,
+        "sayur": 0.25,
+        "buah": 0.15,
+        "minyak_lemak": 0.15,
+        "pemanis": 0.15,
+        "bumbu": 0.1,
+        "alkohol": 0.0
+    },
+    "kategori": {
+        "protein": [
+            {
+                "display": "Ayam",
+                "key": "ayam",
+                "kategori": "protein",
+                "halal": true,
+                "vegetarian": false,
+                "gluten_free": true,
+                "allergen": []
+            },
+            {
+                "display": "Daging Sapi",
+                "key": "daging sapi",
+                "kategori": "protein",
+                "halal": true,
+                "vegetarian": false,
+                "gluten_free": true,
+                "allergen": []
+            },
+            {
+                "display": "Daging Kambing",
+                "key": "daging kambing",
+                "kategori": "protein",
+                "halal": true,
+                "vegetarian": false,
+                "gluten_free": true,
+                "allergen": []
+            },
+            {
+                "display": "Tulang Sapi",
+                "key": "tulang sapi",
+                "kategori": "protein",
+                "halal": true,
+                "vegetarian": false,
+                "gluten_free": true,
+                "allergen": []
+            },
+            {
+                "display": "Tulang Ayam",
+                "key": "tulang ayam",
+                "kategori": "protein",
+                "halal": true,
+                "vegetarian": false,
+                "gluten_free": true,
+                "allergen": []
+            },
+            {
+                "display": "Tulang Kambing",
+                "key": "tulang kambing",
+                "kategori": "protein",
+                "halal": true,
+                "vegetarian": false,
+                "gluten_free": true,
+                "allergen": []
+            },
+            {
+                "display": "Ikan",
+                "key": "ikan",
+                "kategori": "protein",
+                "halal": true,
+                "vegetarian": false,
+                "gluten_free": true,
+                "allergen": []
+            },
+            {
+                "display": "Udang",
+                "key": "udang",
+                "kategori": "protein",
+                "halal": true,
+                "vegetarian": false,
+                "gluten_free": true,
+                "allergen": []
+            },
+            {
+                "display": "Cumi",
+                "key": "cumi",
+                "kategori": "protein",
+                "halal": true,
+                "vegetarian": false,
+                "gluten_free": true,
+                "allergen": []
+            },
+            {
+                "display": "Telur",
+                "key": "telur",
+                "kategori": "protein",
+                "halal": true,
+                "vegetarian": false,
+                "gluten_free": true,
+                "allergen": []
+            },
+            {
+                "display": "Tahu",
+                "key": "tahu",
+                "kategori": "protein",
+                "halal": true,
+                "vegetarian": true,
+                "gluten_free": true,
+                "allergen": []
+            },
+            {
+                "display": "Tempe",
+                "key": "tempe",
+                "kategori": "protein",
+                "halal": true,
+                "vegetarian": true,
+                "gluten_free": true,
+                "allergen": []
+            },
+            {
+                "display": "Bakso",
+                "key": "bakso",
+                "kategori": "protein",
+                "halal": true,
+                "vegetarian": false,
+                "gluten_free": true,
+                "allergen": []
+            },
+            {
+                "display": "Sosis",
+                "key": "sosis",
+                "kategori": "protein",
+                "halal": true,
+                "vegetarian": false,
+                "gluten_free": true,
+                "allergen": []
+            }
+        ],
+        "seafood": [],
+        "susu_telur": [],
+        "karbohidrat": [],
+        "sayur": [
+            {
+                "display": "Tomat",
+                "key": "tomat",
+                "kategori": "sayur",
+                "halal": true,
+                "vegetarian": true,
+                "gluten_free": true,
+                "allergen": []
+            },
+            {
+                "display": "Wortel",
+                "key": "wortel",
+                "kategori": "sayur",
+                "halal": true,
+                "vegetarian": true,
+                "gluten_free": true,
+                "allergen": []
+            },
+            {
+                "display": "Bayam",
+                "key": "bayam",
+                "kategori": "sayur",
+                "halal": true,
+                "vegetarian": true,
+                "gluten_free": true,
+                "allergen": []
+            },
+            {
+                "display": "Kangkung",
+                "key": "kangkung",
+                "kategori": "sayur",
+                "halal": true,
+                "vegetarian": true,
+                "gluten_free": true,
+                "allergen": []
+            },
+            {
+                "display": "Kentang",
+                "key": "kentang",
+                "kategori": "sayur",
+                "halal": true,
+                "vegetarian": true,
+                "gluten_free": true,
+                "allergen": []
+            },
+            {
+                "display": "Brokoli",
+                "key": "brokoli",
+                "kategori": "sayur",
+                "halal": true,
+                "vegetarian": true,
+                "gluten_free": true,
+                "allergen": []
+            },
+            {
+                "display": "Kol",
+                "key": "kol",
+                "kategori": "sayur",
+                "halal": true,
+                "vegetarian": true,
+                "gluten_free": true,
+                "allergen": []
+            },
+            {
+                "display": "Sawi",
+                "key": "sawi",
+                "kategori": "sayur",
+                "halal": true,
+                "vegetarian": true,
+                "gluten_free": true,
+                "allergen": []
+            },
+            {
+                "display": "Jagung",
+                "key": "jagung",
+                "kategori": "sayur",
+                "halal": true,
+                "vegetarian": true,
+                "gluten_free": true,
+                "allergen": []
+            },
+            {
+                "display": "Buncis",
+                "key": "buncis",
+                "kategori": "sayur",
+                "halal": true,
+                "vegetarian": true,
+                "gluten_free": true,
+                "allergen": []
+            },
+            {
+                "display": "Daun Bawang",
+                "key": "daun bawang",
+                "kategori": "sayur",
+                "halal": true,
+                "vegetarian": true,
+                "gluten_free": true,
+                "allergen": []
+            },
+            {
+                "display": "Seledri",
+                "key": "seledri",
+                "kategori": "sayur",
+                "halal": true,
+                "vegetarian": true,
+                "gluten_free": true,
+                "allergen": []
+            }
+        ],
+        "buah": [],
+        "minyak_lemak": [],
+        "pemanis": [],
+        "bumbu": [
+            {
+                "display": "Bawang Putih",
+                "key": "bawang putih",
+                "kategori": "bumbu",
+                "halal": true,
+                "vegetarian": true,
+                "gluten_free": true,
+                "allergen": []
+            },
+            {
+                "display": "Bawang Merah",
+                "key": "bawang merah",
+                "kategori": "bumbu",
+                "halal": true,
+                "vegetarian": true,
+                "gluten_free": true,
+                "allergen": []
+            },
+            {
+                "display": "Bawang Bombay",
+                "key": "bawang bombay",
+                "kategori": "bumbu",
+                "halal": true,
+                "vegetarian": true,
+                "gluten_free": true,
+                "allergen": []
+            },
+            {
+                "display": "Cabai",
+                "key": "cabai",
+                "kategori": "bumbu",
+                "halal": true,
+                "vegetarian": true,
+                "gluten_free": true,
+                "allergen": []
+            },
+            {
+                "display": "Garam",
+                "key": "garam",
+                "kategori": "bumbu",
+                "halal": true,
+                "vegetarian": true,
+                "gluten_free": true,
+                "allergen": []
+            },
+            {
+                "display": "Gula",
+                "key": "gula",
+                "kategori": "bumbu",
+                "halal": true,
+                "vegetarian": true,
+                "gluten_free": true,
+                "allergen": []
+            },
+            {
+                "display": "Merica",
+                "key": "merica",
+                "kategori": "bumbu",
+                "halal": true,
+                "vegetarian": true,
+                "gluten_free": true,
+                "allergen": []
+            },
+            {
+                "display": "Ketumbar",
+                "key": "ketumbar",
+                "kategori": "bumbu",
+                "halal": true,
+                "vegetarian": true,
+                "gluten_free": true,
+                "allergen": []
+            },
+            {
+                "display": "Kunyit",
+                "key": "kunyit",
+                "kategori": "bumbu",
+                "halal": true,
+                "vegetarian": true,
+                "gluten_free": true,
+                "allergen": []
+            },
+            {
+                "display": "Jahe",
+                "key": "jahe",
+                "kategori": "bumbu",
+                "halal": true,
+                "vegetarian": true,
+                "gluten_free": true,
+                "allergen": []
+            },
+            {
+                "display": "Lengkuas",
+                "key": "lengkuas",
+                "kategori": "bumbu",
+                "halal": true,
+                "vegetarian": true,
+                "gluten_free": true,
+                "allergen": []
+            },
+            {
+                "display": "Serai",
+                "key": "serai",
+                "kategori": "bumbu",
+                "halal": true,
+                "vegetarian": true,
+                "gluten_free": true,
+                "allergen": []
+            },
+            {
+                "display": "Daun Jeruk",
+                "key": "daun jeruk",
+                "kategori": "bumbu",
+                "halal": true,
+                "vegetarian": true,
+                "gluten_free": true,
+                "allergen": []
+            },
+            {
+                "display": "Daun Salam",
+                "key": "daun salam",
+                "kategori": "bumbu",
+                "halal": true,
+                "vegetarian": true,
+                "gluten_free": true,
+                "allergen": []
+            },
+            {
+                "display": "Kecap Manis",
+                "key": "kecap manis",
+                "kategori": "bumbu",
+                "halal": true,
+                "vegetarian": true,
+                "gluten_free": true,
+                "allergen": []
+            },
+            {
+                "display": "Kaldu Bubuk",
+                "key": "kaldu bubuk",
+                "kategori": "bumbu",
+                "halal": true,
+                "vegetarian": true,
+                "gluten_free": true,
+                "allergen": []
+            }
+        ],
+        "alkohol": []
+    }
+}

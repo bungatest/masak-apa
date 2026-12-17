@@ -1,0 +1,3 @@
+# Vito init React + Vite di folder ini
+# cd frontend
+# npm create vite@latest . -- --template react

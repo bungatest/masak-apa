@@ -1,0 +1,103 @@
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: [
+    "./index.html",
+    "./src/**/*.{js,ts,jsx,tsx}",
+  ],
+  theme: {
+    extend: {
+      colors: {
+        'primary':                    '#081607',
+        'primary-container':          '#1c2b1a',
+        'primary-fixed':              '#d5e8ce',
+        'primary-fixed-dim':          '#b9ccb3',
+        'on-primary':                 '#ffffff',
+        'on-primary-container':       '#82937c',
+        'on-primary-fixed':           '#101f0f',
+        'on-primary-fixed-variant':   '#3b4b38',
+        'inverse-primary':            '#b9ccb3',
+
+        'secondary':                  '#6e5b44',
+        'secondary-container':        '#f5dcbe',
+        'secondary-fixed':            '#f8dec1',
+        'secondary-fixed-dim':        '#dbc3a6',
+        'on-secondary':               '#ffffff',
+        'on-secondary-container':     '#725f48',
+        'on-secondary-fixed':         '#261907',
+        'on-secondary-fixed-variant': '#55442e',
+
+        'tertiary':                   '#200f00',
+        'tertiary-container':         '#3c2100',
+        'tertiary-fixed':             '#ffdcbc',
+        'tertiary-fixed-dim':         '#ffb86b',
+        'on-tertiary':                '#ffffff',
+        'on-tertiary-container':      '#c47f2c',
+        'on-tertiary-fixed':          '#2c1700',
+        'on-tertiary-fixed-variant':  '#683d00',
+
+        'error':                      '#ba1a1a',
+        'error-container':            '#ffdad6',
+        'on-error':                   '#ffffff',
+        'on-error-container':         '#93000a',
+
+        'surface':                    '#fbf9f6',
+        'surface-bright':             '#fbf9f6',
+        'surface-dim':                '#dbdad7',
+        'surface-variant':            '#e4e2df',
+        'surface-tint':               '#52634e',
+        'surface-container':          '#efeeea',
+        'surface-container-low':      '#f5f3f0',
+        'surface-container-high':     '#eae8e5',
+        'surface-container-highest':  '#e4e2df',
+        'surface-container-lowest':   '#ffffff',
+        'on-surface':                 '#1b1c1a',
+        'on-surface-variant':         '#444841',
+
+        'background':                 '#fbf9f6',
+        'on-background':              '#1b1c1a',
+
+        'outline':                    '#747871',
+        'outline-variant':            '#c4c8bf',
+        'inverse-surface':            '#30312f',
+        'inverse-on-surface':         '#f2f0ed',
+
+        'santan':                     '#F0EBE0',
+        'jati-tua':                   '#3D2E1A',
+      },
+      borderRadius: {
+        'chip': '22px',
+      },
+      spacing: {
+        'xs':             '8px',
+        'sm':             '16px',
+        'md':             '24px',
+        'lg':             '40px',
+        'xl':             '64px',
+        'unit':           '8px',
+        'gutter':         '16px',
+        'margin-mobile':  '16px',
+        'margin-desktop': '32px',
+      },
+      fontFamily: {
+        'body':     ['"DM Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'display':  ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label':    ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'body-md':    ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-lg':    ['18px', { lineHeight: '28px', fontWeight: '400' }],
+        'label-md':   ['14px', { lineHeight: '20px', letterSpacing: '0.01em', fontWeight: '500' }],
+        'headline-sm':['20px', { lineHeight: '28px', fontWeight: '700' }],
+        'headline-md':['24px', { lineHeight: '32px', fontWeight: '700' }],
+        'headline-lg':['32px', { lineHeight: '40px', fontWeight: '700' }],
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.02em', fontWeight: '700' }],
+      },
+      boxShadow: {
+        'card': '0 8px 24px rgba(28, 20, 9, 0.04)',
+        'fab':  '0 8px 24px rgba(28, 20, 9, 0.20)',
+      },
+    },
+  },
+  plugins: [],
+}

@@ -1,0 +1,10 @@
+{
+  "last_processed_idx": 963,
+  "timestamp": "2026-06-10T16:02:28.091162",
+  "stats": {
+    "total": 6337,
+    "processed": 950,
+    "errors": 14,
+    "skipped": 0
+  }
+}
