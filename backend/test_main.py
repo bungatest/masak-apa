@@ -40,3 +40,31 @@ def test_allergy_constraint():
     
     is_eligible_d, _ = ml_engine.check_eligibility(doc_tokens_danger, profile)
     assert is_eligible_d == False, "Allergen ingredients must be blocked"
+
+
+def test_recommend_ayam_matches():
+    profile = {'diet': None, 'halal_only': False, 'allergies': [], 'dislikes': [], 'favorites': []}
+    res = ml_engine.recommend(['Ayam'], profile, top_k=10)
+    assert len(res) > 0, "Should return recipes matching Ayam"
+    assert all(r['ingredient_match_percent'] > 0 for r in res)
+    assert all(len(r['matched_ingredients']) > 0 for r in res)
+
+
+def test_recommend_case_and_spaces():
+    profile = {'diet': None, 'halal_only': False, 'allergies': [], 'dislikes': [], 'favorites': []}
+    res1 = ml_engine.recommend(['ayam'], profile, top_k=5)
+    res2 = ml_engine.recommend(['  aYaM  '], profile, top_k=5)
+    assert [r['recipe_id'] for r in res1] == [r['recipe_id'] for r in res2]
+
+
+def test_recommend_empty_selection():
+    profile = {'diet': None, 'halal_only': False, 'allergies': [], 'dislikes': [], 'favorites': []}
+    res = ml_engine.recommend([], profile, top_k=5)
+    assert len(res) == 5
+    assert all(r['ingredient_match_percent'] is None for r in res)
+
+
+def test_recommend_nonexistent_ingredient():
+    profile = {'diet': None, 'halal_only': False, 'allergies': [], 'dislikes': [], 'favorites': []}
+    res = ml_engine.recommend(['bahan_tidak_ada_xyz_123'], profile, top_k=5)
+    assert res == []

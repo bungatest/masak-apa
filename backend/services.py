@@ -252,8 +252,15 @@ class RecommendationEngine:
             q_new[q_new < cutoff] = 0
         return q_new
 
+    @staticmethod
+    def normalize_ingredient(name: str) -> str:
+        return " ".join(str(name).lower().strip().split())
+
     def recommend(self, query_list, profile, feedback=None, top_k=20):
-        q_dict = self.expand_query_weighted(query_list, profile)
+        norm_queries = [self.normalize_ingredient(q) for q in (query_list or []) if self.normalize_ingredient(q)]
+        has_selection = len(norm_queries) > 0
+
+        q_dict = self.expand_query_weighted(norm_queries, profile) if has_selection else {}
         q_tokens_expanded = list(q_dict.keys())
         
         q_vec = np.zeros(len(self.feature_names))
@@ -269,28 +276,46 @@ class RecommendationEngine:
         else:
             q_vec_final = q_vec
             
-        base_sims = self.semantic_tfidf.dot(q_vec_final)
+        base_sims = self.semantic_tfidf.dot(q_vec_final) if has_selection else np.zeros(len(self.df))
         
         results = []
         for idx in range(len(self.df)):
             doc_tokens = self.df['tokens'].iloc[idx]
+            norm_doc = [self.normalize_ingredient(t) for t in doc_tokens if self.normalize_ingredient(t)]
+            unique_doc = list(dict.fromkeys(norm_doc))
             
             is_eligible, soft_penalty = self.check_eligibility(doc_tokens, profile)
             if not is_eligible: continue
+
+            if has_selection:
+                matched = [
+                    t for t in unique_doc
+                    if any(q == t or q in t or t in q for q in norm_queries)
+                ]
+                missing = [t for t in unique_doc if t not in matched]
+                total_ing = len(unique_doc)
+                match_percent = round((len(matched) / total_ing) * 100) if total_ing > 0 else 0
+                if match_percent <= 0:
+                    continue
+            else:
+                matched = []
+                missing = unique_doc
+                total_ing = len(unique_doc)
+                match_percent = None
                 
-            item_coverage = self.calculate_weighted_coverage(q_tokens_expanded, doc_tokens)
+            item_coverage = self.calculate_weighted_coverage(q_tokens_expanded, doc_tokens) if has_selection else 0.0
             
             fav_match = 0.0
             favs = profile.get('favorites', [])
-            if favs:
+            if favs and has_selection:
                 fav_tokens = list(self.expand_query_weighted(favs, profile).keys())
                 fav_match = self.calculate_weighted_coverage(fav_tokens, doc_tokens)
                 
-            exp_bonus = 1.0 if len(q_tokens_expanded) > len(query_list) else 0.0
+            exp_bonus = 1.0 if len(q_tokens_expanded) > len(norm_queries) else 0.0
             
             hybrid_score = (0.50 * base_sims[idx]) + (0.25 * item_coverage) + (0.15 * fav_match) + (0.10 * exp_bonus) - soft_penalty
             
-            image_url = str(self.df['image_url'].iloc[idx]) if 'image_url' in self.df.columns and pd.notna(self.df['image_url'].iloc[idx]) else 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=600&q=80'
+            image_url = str(self.df['image_url'].iloc[idx]) if 'image_url' in self.df.columns and pd.notna(self.df['image_url'].iloc[idx]) else ''
             rating = str(self.df['rating'].iloc[idx]) if 'rating' in self.df.columns and pd.notna(self.df['rating'].iloc[idx]) else '4.5'
 
             results.append({
@@ -298,8 +323,17 @@ class RecommendationEngine:
                 'recipe_name': str(self.df['recipe_name'].iloc[idx]),
                 'hybrid_score': float(hybrid_score),
                 'image_url': image_url,
-                'rating': rating
+                'rating': rating,
+                'matched_ingredients': matched,
+                'missing_ingredients': missing,
+                'total_ingredients': total_ing,
+                'ingredient_match_percent': match_percent
             })
             
-        results.sort(key=lambda x: x['hybrid_score'], reverse=True)
+        results.sort(key=lambda x: (
+            -(x['ingredient_match_percent'] if x['ingredient_match_percent'] is not None else 0),
+            len(x['missing_ingredients']),
+            -x['hybrid_score'],
+            x['recipe_name'].lower()
+        ))
         return results[:top_k]
