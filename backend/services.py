@@ -253,6 +253,33 @@ class RecommendationEngine:
         return q_new
 
     @staticmethod
+    def get_recipe_image(recipe_name: str) -> str:
+        name = str(recipe_name).lower()
+        mapping = [
+            ('ayam bakar', '/images/recipes/ayam-bakar.jpg'),
+            ('ayam', '/images/recipes/ayam-goreng.jpg'),
+            ('telur', '/images/recipes/telur-dadar.jpg'),
+            ('dadar', '/images/recipes/telur-dadar.jpg'),
+            ('perkedel', '/images/recipes/perkedel.jpg'),
+            ('soto', '/images/recipes/soto.jpg'),
+            ('nasi', '/images/recipes/nasi-goreng.jpg'),
+            ('tumis', '/images/recipes/tumis-sayur.jpg'),
+            ('sayur', '/images/recipes/tumis-sayur.jpg'),
+            ('sup', '/images/recipes/sup.jpg'),
+            ('sop', '/images/recipes/sup.jpg'),
+            ('ikan', '/images/recipes/ikan.jpg'),
+            ('lele', '/images/recipes/ikan.jpg'),
+            ('nila', '/images/recipes/ikan.jpg'),
+            ('sambal', '/images/recipes/sambal.jpg'),
+            ('kue', '/images/recipes/kue.jpg'),
+            ('bolu', '/images/recipes/kue.jpg'),
+        ]
+        for kw, path in mapping:
+            if kw in name:
+                return path
+        return '/images/recipes/default-dish.jpg'
+
+    @staticmethod
     def normalize_ingredient(name: str) -> str:
         return " ".join(str(name).lower().strip().split())
 
@@ -315,7 +342,8 @@ class RecommendationEngine:
             
             hybrid_score = (0.50 * base_sims[idx]) + (0.25 * item_coverage) + (0.15 * fav_match) + (0.10 * exp_bonus) - soft_penalty
             
-            image_url = str(self.df['image_url'].iloc[idx]) if 'image_url' in self.df.columns and pd.notna(self.df['image_url'].iloc[idx]) else ''
+            raw_img = str(self.df['image_url'].iloc[idx]) if 'image_url' in self.df.columns and pd.notna(self.df['image_url'].iloc[idx]) else ''
+            image_url = raw_img if raw_img else self.get_recipe_image(self.df['recipe_name'].iloc[idx])
             rating = str(self.df['rating'].iloc[idx]) if 'rating' in self.df.columns and pd.notna(self.df['rating'].iloc[idx]) else '4.5'
 
             results.append({
