@@ -276,8 +276,9 @@ class RecommendationEngine:
             ('kue', '/images/recipes/kue.jpg'),
             ('bolu', '/images/recipes/kue.jpg'),
         ]
+        import re
         for kw, path in mapping:
-            if kw in name:
+            if re.search(rf'\b{re.escape(kw)}\b', name):
                 return path
         return '/images/recipes/default-dish.jpg'
 
